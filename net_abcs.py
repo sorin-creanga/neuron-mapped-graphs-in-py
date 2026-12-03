@@ -27,4 +27,49 @@ class IValueObject(ABC):
 
 
 #Definition of 3.3.1.2 exercise from DSA Coursework
+from collections.abc import Sequence
 
+class IValueObjectArray(Sequence):
+    """ An abstract sequence that holds references to IValueObject objects."""
+
+
+#Definition of 3.3.1.3 exercise from DSA Coursework
+from collections.abc import Callable
+
+class INeuron(Callable):
+
+    @property
+    @abstractmethod
+    def name(self) -> str:
+        """Return the name of the neuron."""
+        pass
+
+    @property
+    @abstractmethod
+    def inputs(self) -> IValueObjectArray:
+        """Return the input values of the neuron."""
+        pass
+
+    @property
+    @abstractmethod
+    def weights(self) -> IValueObjectArray:
+        """Return the weights of the neuron."""
+        pass
+
+    @property
+    @abstractmethod
+    def bias(self) -> IValueObject:
+        """Return the bias of the neuron."""
+        pass
+
+    @property
+    @abstractmethod
+    def activation_function(self) -> Callable[[float],float]:
+        """ Return the activation function of the neuron."""
+        pass
+
+    @property
+    @abstractmethod
+    def output(self) -> IValueObject:
+        """ Return the output of the neuron."""
+        pass
