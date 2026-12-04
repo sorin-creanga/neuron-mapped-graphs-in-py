@@ -33,6 +33,7 @@ class ValueObject(IValueObject):
 #print(test._parent,test._value) # test case for NONE and 0.0
 
 
+#===================================================================================================================================================
 # Exercise 3.3.2.2
 
 from net_abcs import IValueObject, IValueObjectArray
@@ -69,3 +70,64 @@ class ValueObjectArray(IValueObjectArray):
 """test = ValueObjectArray(1.5, 2.0, 3.0)
 print(test[-1])
 print(test[-1].value) # returns 3.0"""
+
+#=======================================================================================================================================================
+#EXERCISE 3.3.3.1
+from net_abcs import INeuron, IValueObjectArray, IValueObject
+from collections.abc import Callable
+
+class Neuron (INeuron):
+    
+
+    def __init__ (self, inputs:IValueObjectArray, activation_functions: Callable[[float],float], name: str):
+        """Creates a neuron with its inputs,activation_functions and name.
+
+        Inputs zero-weighted values matching the length of values, along with zero bias and output."""
+
+        self._inputs = inputs
+        self._activation_function = activation_functions
+        self._weights = ValueObjectArray(*([0.0]*len(inputs)))
+        self._name = name
+        self._bias= ValueObject()
+        self._output = ValueObject(self) #value 0.0 by default
+
+    
+
+    def __call__(self):
+        """Calculates and stores the neuron's outputs."""
+
+        total_sum = self._bias._value
+        for i,j in zip(self._inputs,self._weights):# zip() multiplies values between 2 lists/arrays based of index values
+            total_sum = i.value*j.value +total_sum
+        
+        self._output._value = self._activation_function(total_sum)
+
+    @property
+    def name(self) -> str:
+        #Returns Neuron's name
+        return self._name
+    
+    @property
+    def bias(self) -> IValueObject:
+        #Returns the neuron's bias value
+        return self._bias
+    
+    @property
+    def activation_function(self) -> Callable[[float], float]:
+        #Returns the neuron's activation function
+        return self._activation_function
+
+    @property
+    def output(self) -> IValueObject:
+        #Returns neuron's output value
+        return self._output
+    
+    @property
+    def inputs(self) ->IValueObjectArray:
+        #Return's neuron's inputs
+        return self._inputs
+    
+    @property
+    def weights(self) -> IValueObjectArray:
+        return self._weights
+
