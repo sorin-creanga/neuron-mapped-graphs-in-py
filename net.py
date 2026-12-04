@@ -33,3 +33,39 @@ class ValueObject(IValueObject):
 #print(test._parent,test._value) # test case for NONE and 0.0
 
 
+# Exercise 3.3.2.2
+
+from net_abcs import IValueObject, IValueObjectArray
+
+class ValueObjectArray(IValueObjectArray):
+    """Stores a collection of ValueObjects."""
+    def __init__(self, *value:float):
+        """
+        Create the array with ValueObject objects or float values.
+        IValueObjects are converted directly, while floats are converted into parent=None and value = float.
+        """
+        values_holder = []
+        for i in value:
+            if isinstance(i, IValueObject):
+                values_holder.append(i)
+            elif isinstance(i,float):
+                values_holder.append(ValueObject(self,i))
+            else:
+                raise TypeError ("Items must be ValueObjects or floats")
+        
+        self._value = values_holder
+
+    def __len__(self) -> int: 
+        #Returns the number of VaLueObjects in the array
+         return len(self._value)
+
+    def __getitem__ (self, index:int) -> IValueObject:
+        #Returns the index / position of the value in the array
+        return self._value[index]
+
+
+
+#tests
+"""test = ValueObjectArray(1.5, 2.0, 3.0)
+print(test[-1])
+print(test[-1].value) # returns 3.0"""
