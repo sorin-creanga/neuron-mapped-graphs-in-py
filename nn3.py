@@ -6,7 +6,7 @@ from net import Neuron, ValueObjectArray
 
 test_values = ValueObjectArray(0.0,0.0)
 
-Neuron_3_3_4_3 = Neuron(test_values,binary_step,"A")
+Neuron_3_3_4_3 = Neuron(test_values,binary_step,"Neuron_3_3_4_£")
 
 #TEST 1
 test_values[0].value=0.0 # If these values are swapped the output will be the same hence only 3 test variants are necessary
