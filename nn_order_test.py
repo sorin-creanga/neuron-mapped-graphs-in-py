@@ -89,3 +89,25 @@ def get_second_test_network(input_initial_values:float) -> tuple[ValueObjectArra
     Neuron_I = Neuron(input_neuron_I, binary_step, "Neuron I")
 
     return input_starting_values, ValueObjectArray(Neuron_I.output)
+
+
+
+#===================================================================================================================================
+# Tests from Exercise 3.3.7
+
+from net import deduce_neuron_invocation_order
+    
+# Test network 1
+first_input, first_output = get_first_test_network()
+first_order = deduce_neuron_invocation_order(first_input, first_output)
+
+print("Network 1:") # expected 6 Neurons
+print([neuron.name for neuron in first_order])
+
+
+# Test network 2
+second_input, second_output = get_second_test_network(0.0)
+second_order = deduce_neuron_invocation_order(second_input, second_output)
+
+print("Second 2:") # expected 9 Neurons
+print([neuron.name for neuron in second_order])
