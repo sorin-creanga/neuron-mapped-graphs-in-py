@@ -1,5 +1,6 @@
 #Exercise 3.3.3.2 
-def identity(param:float) -> float: 
+#Activation functions to be used later in the coursework
+def identity(param:float) -> float: #checks if the parameter is a float
     #Returns the same thing. Takes a float parameter and returns a float.
     return param
 
