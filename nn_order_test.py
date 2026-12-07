@@ -1,5 +1,4 @@
 #Exercise 3.3.5
-from tkinter import NE
 from activation_functions import binary_step
 from net import Neuron, ValueObjectArray
 
