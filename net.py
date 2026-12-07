@@ -1,4 +1,5 @@
 #Exercise 3.3.2.1 that also tests
+
 from net_abcs import IValueObject
 
 """A concrete value object that holds a float and the parent reference."""
@@ -131,3 +132,46 @@ class Neuron (INeuron):
     def weights(self) -> IValueObjectArray:
         return self._weights
 
+
+
+
+#===============================================================================================================================================
+#Exercise 3.3.7
+
+
+
+def deduce_neuron_invocation_order(param_input:ValueObjectArray, param_output:ValueObjectArray) ->list[INeuron]:
+
+    """Deduce the order in which the neurons are are invoked."""
+
+    result= [] # the order of how the neurons should be called
+
+    visited_neurons = []
+
+    last_neurons = [] # neuron objects that produce the final output
+
+    for i in param_output:
+        if i.parent not in visited_neurons: #helps avoid duplicated result for last neuron
+            last_neurons.append(i.parent)
+            visited_neurons.append(i.parent)
+    
+    #Walking backwards via the network and till reaching the initial outputs
+    while last_neurons:
+        previous_neurons = [] 
+
+        for j_neuron in last_neurons:
+            for k_neuron in j_neuron.inputs:
+
+                if any(k_neuron is initial_param for initial_param in param_input): # stop if initial output reached and find its parent
+                    continue
+                
+                a = k_neuron.parent
+
+                if a not in visited_neurons: # checking for not visiting the same neuron twice
+                        visited_neurons.append(a)
+                        previous_neurons.append(a)         
+            last_neurons = previous_neurons
+    
+    result = visited_neurons[::-1] # reversing the order to get the right invocation order
+
+    return result
